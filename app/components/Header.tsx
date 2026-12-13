@@ -77,7 +77,7 @@ const POPULAR_SEARCHES = [
 ];
 
 const WHATSAPP_ORDER_URL =
-  "https://wa.me/916295233296?text=Hi%20MS%20Flowers%20%26%20Cake%2C%20I%20want%20to%20place%20an%20order%20in%20Kolkata";
+  "https://wa.me/916295233293?text=Hi%20MS%20Flowers%20%26%20Cake%2C%20I%20want%20to%20place%20an%20order%20in%20Kolkata";
 
 export default function Header() {
   const {
@@ -235,7 +235,7 @@ export default function Header() {
       setPincodeStatus({
         type: "error",
         message:
-          "Currently we deliver across Kolkata (700xxx) & Howrah (711xxx). Call +91 6295233296 for special requests.",
+          "Currently we deliver across Kolkata (700xxx) & Howrah (711xxx). Call +91 6295233293 for special requests.",
       });
     }
   }
@@ -1136,7 +1136,7 @@ export default function Header() {
                 <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                   <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
                 </svg>
-                <span>Order on WhatsApp (+91 6295233296)</span>
+                <span>Order on WhatsApp (+91 6295233293)</span>
               </a>
             </div>
           </aside>
@@ -1317,7 +1317,7 @@ export default function Header() {
                   rel="noopener noreferrer"
                   className="mt-3 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-colors"
                 >
-                  Order Now on WhatsApp (+91 6295233296)
+                  Order Now on WhatsApp (+91 6295233293)
                 </a>
               </div>
             ) : (

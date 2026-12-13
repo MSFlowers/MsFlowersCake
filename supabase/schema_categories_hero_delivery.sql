@@ -29,7 +29,7 @@ create table if not exists public.delivery_settings (
   estimated_timeline text not null default 'Within 90 Minutes Express / Same-Day (Kolkata)',
   dispatch_hub_name text not null default 'Kolkata Central Hub',
   dispatch_hub_address text not null default 'Chingrighata Central Hub, Salt Lake Bypass, Kolkata - 700105',
-  support_phone text default '6201069758',
+  support_phone text default '6295233293',
   support_email text default 'contact@msflowers.in',
   updated_at timestamptz default now()
 );

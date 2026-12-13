@@ -21,6 +21,7 @@ export interface StoreSettingsData {
   order_notification_email: string;
   order_email_notifications_enabled: boolean;
   address: string;
+  google_maps_url: string;
   operating_hours: string;
   midnight_hours: string;
   whatsapp_number: string;
@@ -52,6 +53,7 @@ export function StoreSettingsView() {
     DEFAULT_STORE_SETTINGS.order_email_notifications_enabled
   );
   const [address, setAddress] = useState(DEFAULT_STORE_SETTINGS.address);
+  const [googleMapsUrl, setGoogleMapsUrl] = useState(DEFAULT_STORE_SETTINGS.google_maps_url);
   const [operatingHours, setOperatingHours] = useState(DEFAULT_STORE_SETTINGS.operating_hours);
   const [midnightHours, setMidnightHours] = useState(DEFAULT_STORE_SETTINGS.midnight_hours);
   const [whatsappNumber, setWhatsappNumber] = useState(DEFAULT_STORE_SETTINGS.whatsapp_number);
@@ -82,6 +84,7 @@ export function StoreSettingsView() {
             : DEFAULT_STORE_SETTINGS.order_email_notifications_enabled
         );
         setAddress(data.settings.address || DEFAULT_STORE_SETTINGS.address);
+        setGoogleMapsUrl(data.settings.google_maps_url || DEFAULT_STORE_SETTINGS.google_maps_url);
         setOperatingHours(data.settings.operating_hours || DEFAULT_STORE_SETTINGS.operating_hours);
         setMidnightHours(data.settings.midnight_hours || DEFAULT_STORE_SETTINGS.midnight_hours);
         setWhatsappNumber(data.settings.whatsapp_number || DEFAULT_STORE_SETTINGS.whatsapp_number);
@@ -112,6 +115,7 @@ export function StoreSettingsView() {
     setOrderNotificationEmail(DEFAULT_STORE_SETTINGS.order_notification_email);
     setOrderEmailNotificationsEnabled(DEFAULT_STORE_SETTINGS.order_email_notifications_enabled);
     setAddress(DEFAULT_STORE_SETTINGS.address);
+    setGoogleMapsUrl(DEFAULT_STORE_SETTINGS.google_maps_url);
     setOperatingHours(DEFAULT_STORE_SETTINGS.operating_hours);
     setMidnightHours(DEFAULT_STORE_SETTINGS.midnight_hours);
     setWhatsappNumber(DEFAULT_STORE_SETTINGS.whatsapp_number);
@@ -139,6 +143,7 @@ export function StoreSettingsView() {
         order_notification_email: orderNotificationEmail,
         order_email_notifications_enabled: orderEmailNotificationsEnabled,
         address: address,
+        google_maps_url: googleMapsUrl,
         operating_hours: operatingHours,
         midnight_hours: midnightHours,
         whatsapp_number: whatsappNumber,
@@ -161,8 +166,12 @@ export function StoreSettingsView() {
       }
 
       setSettings((prev) => ({ ...prev, ...payload }));
-      setSuccessMsg("Store settings, Footer & Contact details saved successfully!");
-      setTimeout(() => setSuccessMsg(""), 5000);
+      if (data.warning) {
+        setErrorMsg(data.warning);
+      } else {
+        setSuccessMsg("Store settings, Footer & Contact details saved successfully!");
+        setTimeout(() => setSuccessMsg(""), 5000);
+      }
     } catch (err: any) {
       console.error("Error saving settings:", err);
       setErrorMsg(err.message || "Failed to save settings");
@@ -391,7 +400,7 @@ export function StoreSettingsView() {
                     type="text"
                     value={supportPhone}
                     onChange={(e) => setSupportPhone(e.target.value)}
-                    placeholder="+91 6295233296"
+                    placeholder="+91 6295233293"
                     className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2 text-xs font-medium text-gray-900 focus:bg-white focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-100 transition-all"
                   />
                 </div>
@@ -425,6 +434,30 @@ export function StoreSettingsView() {
                 className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2 text-xs font-medium text-gray-900 focus:bg-white focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-100 transition-all"
               />
               <p className="text-[10px] text-gray-500 mt-0.5">Physical location displayed in Footer and Contact Us hub card</p>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-gray-700 mb-1">
+                Google Maps Location Link
+              </label>
+              <input
+                type="url"
+                value={googleMapsUrl}
+                onChange={(e) => setGoogleMapsUrl(e.target.value)}
+                placeholder="https://maps.app.goo.gl/..."
+                className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2 text-xs font-medium text-gray-900 focus:bg-white focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-100 transition-all"
+              />
+              <p className="text-[10px] text-gray-500 mt-0.5">
+                Opens from the &quot;Get Directions&quot; button on Contact Us and the Footer address. In Google Maps: Share &rarr; Copy link.
+                {googleMapsUrl && (
+                  <>
+                    {" "}
+                    <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-rose-600 font-semibold hover:underline">
+                      Test link &rarr;
+                    </a>
+                  </>
+                )}
+              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -485,7 +518,7 @@ export function StoreSettingsView() {
                   type="text"
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(e.target.value)}
-                  placeholder="+91 6295233296"
+                  placeholder="+91 6295233293"
                   className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2 text-xs font-medium text-gray-900 focus:bg-white focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-100 transition-all"
                 />
                 <p className="text-[10px] text-gray-500 mt-1">Displayed on WhatsApp order pills and badges</p>
@@ -499,7 +532,7 @@ export function StoreSettingsView() {
                   type="url"
                   value={whatsappUrl}
                   onChange={(e) => setWhatsappUrl(e.target.value)}
-                  placeholder="https://wa.me/916295233296"
+                  placeholder="https://wa.me/916295233293"
                   className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2 text-xs font-medium text-gray-900 focus:bg-white focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-100 transition-all"
                 />
                 <p className="text-[10px] text-gray-500 mt-1">Target link for WhatsApp order buttons</p>

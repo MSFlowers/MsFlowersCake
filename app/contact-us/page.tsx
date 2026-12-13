@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import QRCode from "qrcode";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import { SparklesIcon, ZapIcon } from "../components/StorefrontIcons";
@@ -10,13 +11,14 @@ const DEFAULT_STORE_SETTINGS = {
   store_name: "MS Flowers & Cake",
   tagline:
     "Kolkata’s trusted boutique destination for fresh handpicked flower bouquets, artisanal celebration cakes, and romantic flower + cake combos.",
-  support_phone: "+91 6295233296",
+  support_phone: "+91 6295233293",
   support_email: "rohit62952332@gmail.com",
   address: "MS Flowers & Cake — Florist & Bakery Hub, Chingrighata, Salt Lake, Kolkata, West Bengal - 700105",
+  google_maps_url: "https://maps.app.goo.gl/WYFhPMdEf4S7M5ud6",
   operating_hours: "Open Daily: 8:00 AM – 11:30 PM",
   midnight_hours: "Midnight Delivery Available (Till 12:30 AM)",
-  whatsapp_number: "+91 6295233296",
-  whatsapp_url: "https://wa.me/916295233296",
+  whatsapp_number: "+91 6295233293",
+  whatsapp_url: "https://wa.me/916295233293",
   facebook_url: "https://www.facebook.com/profile.php?id=61596205570248",
   instagram_url: "https://instagram.com/msflowers_kolkata",
 };
@@ -57,56 +59,30 @@ const SELF_SERVE_LINKS = [
   },
 ];
 
-// Deterministic 21x21 decorative QR matrix (with valid 7x7 finder patterns & timing lines)
-// Styled cleanly around a central WhatsApp badge for scannable-style visual parity with IGP Contact Us
-const QR_GRID: string[] = [
-  "111111101011011111111",
-  "100000100101001000001",
-  "101110101110101011101",
-  "101110100110001011101",
-  "101110101001101011101",
-  "100000101101001000001",
-  "111111101010101111111",
-  "000000001101100000000",
-  "101101110000011011010",
-  "010110000000000101101",
-  "111010100000001011011",
-  "001101000000000110100",
-  "101011100000001101011",
-  "000000001011010010110",
-  "111111101100101101001",
-  "100000100110100011100",
-  "101110101011011100101",
-  "101110100100101011010",
-  "101110101110010100111",
-  "100000100011011011001",
-  "111111101101001010111",
-];
+const DEFAULT_WHATSAPP_URL = "https://wa.me/916295233293";
 
-function WhatsAppQrGraphic() {
+function WhatsAppQrGraphic({ url, label }: { url: string; label: string }) {
+  // Real, scannable QR generated from the WhatsApp link. High error correction
+  // keeps it readable with the WhatsApp badge covering the centre.
+  const { size, modules } = useMemo(() => {
+    const qr = QRCode.create(url || DEFAULT_WHATSAPP_URL, { errorCorrectionLevel: "H" });
+    return { size: qr.modules.size, modules: qr.modules.data };
+  }, [url]);
+
   return (
     <div className="relative w-36 h-36 sm:w-40 sm:h-40 bg-white p-2.5 rounded-2xl border-2 border-emerald-200 shadow-sm shrink-0">
       <svg
-        viewBox="0 0 21 21"
+        viewBox={`-1 -1 ${size + 2} ${size + 2}`}
         className="w-full h-full"
         role="img"
-        aria-label="WhatsApp Chat QR Code for +91 6295233296"
+        aria-label={`WhatsApp Chat QR Code for ${label}`}
+        shapeRendering="crispEdges"
       >
-        <rect width="21" height="21" fill="#ffffff" />
-        {QR_GRID.map((row, y) =>
-          row.split("").map((cell, x) =>
-            cell === "1" ? (
-              <rect
-                key={`${x}-${y}`}
-                x={x}
-                y={y}
-                width={0.94}
-                height={0.94}
-                rx={0.18}
-                fill="#09090b"
-              />
-            ) : null
-          )
+        <rect x={-1} y={-1} width={size + 2} height={size + 2} fill="#ffffff" />
+        {Array.from(modules).map((cell, i) =>
+          cell ? (
+            <rect key={i} x={i % size} y={Math.floor(i / size)} width={1} height={1} fill="#09090b" />
+          ) : null
         )}
       </svg>
       {/* Center WhatsApp Badge */}
@@ -218,9 +194,9 @@ export default function ContactUsPage() {
     };
   }, []);
 
-  const cleanPhone = settings.support_phone.replace(/[^0-9+]/g, "") || "916295233296";
+  const cleanPhone = settings.support_phone.replace(/[^0-9+]/g, "") || "916295233293";
   const telHref = `tel:${cleanPhone}`;
-  const whatsappCleanNumber = cleanPhone.replace(/[^0-9]/g, "") || "916295233296";
+  const whatsappCleanNumber = cleanPhone.replace(/[^0-9]/g, "") || "916295233293";
 
   const whatsappDirectUrl = settings.whatsapp_url.includes("?")
     ? settings.whatsapp_url
@@ -344,7 +320,7 @@ export default function ContactUsPage() {
               {/* Card 1: Featured WhatsApp Us Card with QR */}
               <div className="rounded-3xl bg-linear-to-br from-emerald-50/90 via-white to-emerald-50/40 border border-emerald-200/80 p-5 sm:p-6 shadow-xs">
                 <div className="flex flex-col sm:flex-row items-center gap-5">
-                  <WhatsAppQrGraphic />
+                  <WhatsAppQrGraphic url={settings.whatsapp_url.split("?")[0]} label={settings.whatsapp_number} />
 
                   <div className="text-center sm:text-left space-y-2.5 flex-1">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wider">
@@ -389,6 +365,17 @@ export default function ContactUsPage() {
                     <p className="text-sm text-zinc-700 font-medium mt-1 leading-relaxed">
                       {settings.address}
                     </p>
+                    <a
+                      href={settings.google_maps_url || DEFAULT_STORE_SETTINGS.google_maps_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#c8102e] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#a50d26] transition-colors"
+                    >
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z" />
+                      </svg>
+                      Get Directions
+                    </a>
                   </div>
                 </div>
 

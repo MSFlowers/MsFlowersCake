@@ -48,7 +48,7 @@ export async function POST(req: Request) {
             {
               email: MASTER_ADMIN_EMAIL,
               name: "MS Flowers Admin",
-              phone: "+91 6295233296",
+              phone: "+91 6295233293",
               password: hashedPassword,
               role: "admin",
             },
@@ -95,7 +95,7 @@ export async function POST(req: Request) {
         id: "admin-root",
         name: "Administrator",
         email: trimmedEmail,
-        phone: "+91 6295233296",
+        phone: "+91 6295233293",
         role: "admin",
       },
       7 * 24 * 3600 // 7 days validity

@@ -25,7 +25,7 @@ const DEFAULT_SETTINGS: DeliverySettingsData = {
   estimated_timeline: "Within 90 Minutes Express / Same-Day (Kolkata)",
   dispatch_hub_name: "Kolkata Central Hub",
   dispatch_hub_address: "Chingrighata Central Hub, Salt Lake Bypass, Kolkata - 700105",
-  support_phone: "6201069758",
+  support_phone: "6295233293",
   support_email: "contact@msflowers.in",
 };
 

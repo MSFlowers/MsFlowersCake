@@ -45,6 +45,7 @@ export async function PUT(req: Request) {
       order_notification_email,
       order_email_notifications_enabled,
       address,
+      google_maps_url,
       operating_hours,
       midnight_hours,
       whatsapp_number,
@@ -83,6 +84,7 @@ export async function PUT(req: Request) {
           ? Boolean(order_email_notifications_enabled)
           : DEFAULT_STORE_SETTINGS.order_email_notifications_enabled,
       address: (address || DEFAULT_STORE_SETTINGS.address).trim(),
+      google_maps_url: (google_maps_url || DEFAULT_STORE_SETTINGS.google_maps_url).trim(),
       operating_hours: (operating_hours || DEFAULT_STORE_SETTINGS.operating_hours).trim(),
       midnight_hours: (midnight_hours || DEFAULT_STORE_SETTINGS.midnight_hours).trim(),
       whatsapp_number: (whatsapp_number || DEFAULT_STORE_SETTINGS.whatsapp_number).trim(),
@@ -94,11 +96,26 @@ export async function PUT(req: Request) {
       updated_at: new Date().toISOString(),
     };
 
-    const { data, error } = await supabaseAdmin
+    let { data, error } = await supabaseAdmin
       .from("store_settings")
       .upsert(payload)
       .select()
       .single();
+
+    // If the google_maps_url column has not been added in Supabase yet, save
+    // everything else instead of failing the whole request.
+    let warning: string | undefined;
+    if (error && error.message.includes("google_maps_url")) {
+      const withoutMapsUrl: Partial<typeof payload> = { ...payload };
+      delete withoutMapsUrl.google_maps_url;
+      ({ data, error } = await supabaseAdmin
+        .from("store_settings")
+        .upsert(withoutMapsUrl)
+        .select()
+        .single());
+      warning =
+        "Other settings saved, but the Google Maps link was NOT saved: add the google_maps_url column in Supabase first (see supabase/schema_store_settings.sql).";
+    }
 
     if (error) {
       console.error("Database upsert error for store_settings:", error.message);
@@ -111,6 +128,7 @@ export async function PUT(req: Request) {
     return NextResponse.json({
       success: true,
       settings: data,
+      ...(warning ? { warning } : {}),
     });
   } catch (err: any) {
     console.error("Store settings update error:", err);

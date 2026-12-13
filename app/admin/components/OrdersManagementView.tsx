@@ -387,7 +387,7 @@ export function printOfficialPackingSlip(order: DbOrder) {
           <div>
             <div class="brand-title">MS Flowers &amp; Cakes</div>
             <div class="brand-sub">Kolkata Premier Floral &amp; Cake Boutique &bull; 90-Min Express Dispatch</div>
-            <div class="brand-meta">Central Hub: Chingrighata, Salt Lake Bypass, Kolkata &bull; Helpline: +91 6295233296</div>
+            <div class="brand-meta">Central Hub: Chingrighata, Salt Lake Bypass, Kolkata &bull; Helpline: +91 6295233293</div>
           </div>
         </div>
         <div class="order-box">
@@ -491,7 +491,7 @@ export function printOfficialPackingSlip(order: DbOrder) {
 
       <!-- Official Footer -->
       <div class="footer">
-        Thank you for choosing <strong>MS Flowers &amp; Cakes Kolkata</strong> &bull; Authorized Dispatch Slip &bull; Central Hub: Chingrighata, Salt Lake Bypass, Kolkata &bull; Helpline: +91 6295233296 &bull; support@msflowers.in
+        Thank you for choosing <strong>MS Flowers &amp; Cakes Kolkata</strong> &bull; Authorized Dispatch Slip &bull; Central Hub: Chingrighata, Salt Lake Bypass, Kolkata &bull; Helpline: +91 6295233293 &bull; support@msflowers.in
       </div>
     </div>
   </div>

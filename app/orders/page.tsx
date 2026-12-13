@@ -320,7 +320,7 @@ export default function MyOrdersPage() {
 
                     <div className="flex items-center gap-2">
                       <a
-                        href={`https://wa.me/916201069758?text=${encodeURIComponent(
+                        href={`https://wa.me/916295233293?text=${encodeURIComponent(
                           `Hello MS Flowers, I need assistance regarding my Order ${order.order_number}.`
                         )}`}
                         target="_blank"

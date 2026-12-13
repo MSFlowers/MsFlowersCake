@@ -7,21 +7,25 @@ CREATE TABLE IF NOT EXISTS public.store_settings (
   id TEXT PRIMARY KEY DEFAULT 'default',
   store_name TEXT NOT NULL DEFAULT 'MS Flowers & Cake',
   tagline TEXT NOT NULL DEFAULT 'Kolkata’s trusted boutique destination for fresh handpicked flower bouquets, artisanal celebration cakes, and romantic flower + cake combos.',
-  support_phone TEXT NOT NULL DEFAULT '+91 6295233296',
+  support_phone TEXT NOT NULL DEFAULT '+91 6295233293',
   support_email TEXT NOT NULL DEFAULT 'rohit62952332@gmail.com',
   order_notification_email TEXT NOT NULL DEFAULT 'rohit62952332@gmail.com',
   order_email_notifications_enabled BOOLEAN NOT NULL DEFAULT true,
   address TEXT NOT NULL DEFAULT 'Chingrighata, Salt Lake, Kolkata, West Bengal - 700105',
+  google_maps_url TEXT DEFAULT 'https://maps.app.goo.gl/WYFhPMdEf4S7M5ud6',
   operating_hours TEXT NOT NULL DEFAULT 'Open Daily: 8:00 AM – 11:30 PM',
   midnight_hours TEXT NOT NULL DEFAULT 'Midnight Delivery Available (Till 12:30 AM)',
-  whatsapp_number TEXT NOT NULL DEFAULT '+91 6295233296',
-  whatsapp_url TEXT DEFAULT 'https://wa.me/916295233296',
+  whatsapp_number TEXT NOT NULL DEFAULT '+91 6295233293',
+  whatsapp_url TEXT DEFAULT 'https://wa.me/916295233293',
   facebook_url TEXT DEFAULT 'https://www.facebook.com/profile.php?id=61596205570248',
   instagram_url TEXT DEFAULT 'https://instagram.com/msflowers_kolkata',
   copyright_text TEXT DEFAULT '© 2026 MS: Online Flowers and Cake Delivery in Kolkata. All rights reserved.',
   handcrafted_text TEXT DEFAULT 'Handcrafted with ❤️ in Chingrighata, Salt Lake, Kolkata',
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Add Google Maps link column to existing installs (safe to re-run)
+ALTER TABLE public.store_settings ADD COLUMN IF NOT EXISTS google_maps_url TEXT DEFAULT 'https://maps.app.goo.gl/WYFhPMdEf4S7M5ud6';
 
 -- Enable RLS
 ALTER TABLE public.store_settings ENABLE ROW LEVEL SECURITY;
@@ -73,15 +77,15 @@ INSERT INTO public.store_settings (
   'default',
   'MS Flowers & Cake',
   'Kolkata’s trusted boutique destination for fresh handpicked flower bouquets, artisanal celebration cakes, and romantic flower + cake combos.',
-  '+91 6295233296',
+  '+91 6295233293',
   'rohit62952332@gmail.com',
   'rohit62952332@gmail.com',
   true,
   'Chingrighata, Salt Lake, Kolkata, West Bengal - 700105',
   'Open Daily: 8:00 AM – 11:30 PM',
   'Midnight Delivery Available (Till 12:30 AM)',
-  '+91 6295233296',
-  'https://wa.me/916295233296',
+  '+91 6295233293',
+  'https://wa.me/916295233293',
   'https://www.facebook.com/profile.php?id=61596205570248',
   'https://instagram.com/msflowers_kolkata',
   '© 2026 MS: Online Flowers and Cake Delivery in Kolkata. All rights reserved.',

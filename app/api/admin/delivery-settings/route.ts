@@ -61,7 +61,7 @@ export async function PUT(req: Request) {
       estimated_timeline: (estimated_timeline || "Within 90 Minutes Express / Same-Day (Kolkata)").trim(),
       dispatch_hub_name: (dispatch_hub_name || "Kolkata Central Hub").trim(),
       dispatch_hub_address: (dispatch_hub_address || "Chingrighata Central Hub, Salt Lake Bypass, Kolkata - 700105").trim(),
-      support_phone: (support_phone || "6201069758").trim(),
+      support_phone: (support_phone || "6295233293").trim(),
       support_email: (support_email || "contact@msflowers.in").trim(),
       updated_at: new Date().toISOString(),
     };

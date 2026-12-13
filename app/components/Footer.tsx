@@ -9,13 +9,14 @@ const DEFAULT_STORE_SETTINGS = {
   store_name: "MS Flowers & Cake",
   tagline:
     "Kolkata’s trusted boutique destination for fresh handpicked flower bouquets, artisanal celebration cakes, and romantic flower + cake combos.",
-  support_phone: "+91 6295233296",
+  support_phone: "+91 6295233293",
   support_email: "rohit62952332@gmail.com",
   address: "Chingrighata, Salt Lake, Kolkata, West Bengal - 700105",
+  google_maps_url: "https://maps.app.goo.gl/WYFhPMdEf4S7M5ud6",
   operating_hours: "Open Daily: 8:00 AM – 11:30 PM",
   midnight_hours: "Midnight Delivery Available (Till 12:30 AM)",
-  whatsapp_number: "+91 6295233296",
-  whatsapp_url: "https://wa.me/916295233296",
+  whatsapp_number: "+91 6295233293",
+  whatsapp_url: "https://wa.me/916295233293",
   facebook_url: "https://www.facebook.com/profile.php?id=61596205570248",
   instagram_url: "https://instagram.com/msflowers_kolkata",
   copyright_text: "© 2026 MS: Online Flowers and Cake Delivery in Kolkata. All rights reserved.",
@@ -77,6 +78,7 @@ export default function Footer() {
             ...data.settings,
             whatsapp_url: data.settings.whatsapp_url || prev.whatsapp_url,
             facebook_url: data.settings.facebook_url || prev.facebook_url,
+            google_maps_url: data.settings.google_maps_url || prev.google_maps_url,
           }));
         }
       })
@@ -90,7 +92,7 @@ export default function Footer() {
     setOpenSection(openSection === id ? null : id);
   };
 
-  const cleanPhone = settings.support_phone.replace(/[^0-9+]/g, "") || "916295233296";
+  const cleanPhone = settings.support_phone.replace(/[^0-9+]/g, "") || "916295233293";
   const telHref = `tel:${cleanPhone}`;
   const waHref = settings.whatsapp_url.includes("?")
     ? settings.whatsapp_url
@@ -422,7 +424,7 @@ export default function Footer() {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                       </svg>
                     </span>
-                    <span>{settings.address}</span>
+                    <a href={settings.google_maps_url} target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline transition-colors" title="Open in Google Maps">{settings.address}</a>
                   </p>
                   <p className="flex items-center gap-2">
                     <span className="w-5 h-5 rounded bg-zinc-900 border border-zinc-800 text-rose-400 flex items-center justify-center shrink-0">
@@ -594,7 +596,7 @@ export default function Footer() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                   </svg>
                 </span>
-                <span>{settings.address}</span>
+                <a href={settings.google_maps_url} target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline transition-colors" title="Open in Google Maps">{settings.address}</a>
               </p>
 
               <p className="flex items-center gap-2.5">

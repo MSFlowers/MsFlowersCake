@@ -7,7 +7,7 @@ export const DEFAULT_DELIVERY_SETTINGS = {
   estimated_timeline: "Within 90 Minutes Express / Same-Day (Kolkata)",
   dispatch_hub_name: "Kolkata Central Hub",
   dispatch_hub_address: "Chingrighata Central Hub, Salt Lake Bypass, Kolkata - 700105",
-  support_phone: "6201069758",
+  support_phone: "6295233293",
   support_email: "contact@msflowers.in",
 };
 
@@ -61,15 +61,16 @@ export const DEFAULT_STORE_SETTINGS = {
   store_name: "MS Flowers & Cake",
   tagline:
     "Kolkata’s trusted boutique destination for fresh handpicked flower bouquets, artisanal celebration cakes, and romantic flower + cake combos.",
-  support_phone: "+91 6295233296",
+  support_phone: "+91 6295233293",
   support_email: "rohit62952332@gmail.com",
   order_notification_email: "rohit62952332@gmail.com",
   order_email_notifications_enabled: true,
   address: "Chingrighata, Salt Lake, Kolkata, West Bengal - 700105",
+  google_maps_url: "https://maps.app.goo.gl/WYFhPMdEf4S7M5ud6",
   operating_hours: "Open Daily: 8:00 AM – 11:30 PM",
   midnight_hours: "Midnight Delivery Available (Till 12:30 AM)",
-  whatsapp_number: "+91 6295233296",
-  whatsapp_url: "https://wa.me/916295233296",
+  whatsapp_number: "+91 6295233293",
+  whatsapp_url: "https://wa.me/916295233293",
   facebook_url: "https://www.facebook.com/profile.php?id=61596205570248",
   instagram_url: "https://instagram.com/msflowers_kolkata",
   copyright_text: "© 2026 MS: Online Flowers and Cake Delivery in Kolkata. All rights reserved.",
